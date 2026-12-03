@@ -1,0 +1,109 @@
+{
+  "config": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "seed": 42,
+    "data_url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data",
+    "val_fraction": 0.1,
+    "max_train_samples": null,
+    "eval_test_samples": null,
+    "max_seq_len": 160,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "learning_rate": 0.0002,
+    "num_epochs": 2,
+    "train_batch_size": 16,
+    "grad_accum_steps": 1,
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.0,
+    "early_stopping_patience": 2,
+    "eval_steps": 200,
+    "gen_batch_size": 32,
+    "max_new_tokens": 16,
+    "output_dir": "/content/banking77_lora",
+    "save_to_drive": false,
+    "drive_dir": "/content/drive/MyDrive/banking77_lora"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.25.1",
+    "peft": "0.22.0",
+    "gpu": "Tesla T4"
+  },
+  "data": {
+    "train": 8993,
+    "val": 1000,
+    "test_eval": 3079,
+    "test_full": 3079,
+    "num_labels": 77,
+    "leakage_removed": 6
+  },
+  "classic_tfidf_logreg": {
+    "accuracy": 0.8905488795063332,
+    "accuracy_95ci": [
+      0.8795063332250731,
+      0.9015995453069178
+    ],
+    "macro_f1": 0.8904300716483328,
+    "invalid_rate": 0.0,
+    "latency_ms_per_message": 0.1,
+    "n": 3079
+  },
+  "zero_shot": {
+    "accuracy": 0.19291977914907438,
+    "accuracy_95ci": [
+      0.17894608639168563,
+      0.2072101331601169
+    ],
+    "macro_f1": 0.1870525365729287,
+    "invalid_rate": 0.1981162715167262,
+    "latency_ms_per_message": 44.5,
+    "n": 3079
+  },
+  "finetuned": {
+    "accuracy": 0.9304969145826567,
+    "accuracy_95ci": [
+      0.9217278337122442,
+      0.9392659954530692
+    ],
+    "macro_f1": 0.9318719200846047,
+    "invalid_rate": 0.0025982461838259174,
+    "latency_ms_per_message": 24.4,
+    "n": 3079
+  },
+  "finetuned_vs_zero_shot": {
+    "accuracy_gain_points": 73.76,
+    "gain_95ci_points": [
+      72.13,
+      75.35
+    ],
+    "fixed_by_finetune": 2277,
+    "broken_by_finetune": 6,
+    "mcnemar_p_value": 0.0,
+    "prompt_tokens_baseline": 424,
+    "prompt_tokens_finetuned": 48
+  },
+  "finetuned_vs_classic": {
+    "accuracy_gain_points": 3.99,
+    "gain_95ci_points": [
+      2.92,
+      5.03
+    ],
+    "only_finetuned_right": 202,
+    "only_classic_right": 79,
+    "mcnemar_p_value": 1.377042550569768e-13
+  },
+  "classic_train_seconds": 38.4,
+  "train_minutes": 9.6,
+  "best_val_loss": 0.06126047670841217
+}

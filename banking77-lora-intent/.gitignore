@@ -1,0 +1,12 @@
+# Model weights and run artifacts (recreate by running the notebook)
+adapter/
+checkpoints/
+*.safetensors
+*.bin
+*_artifacts.zip
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
